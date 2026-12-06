@@ -1,1 +1,30 @@
-
+{
+  "version": "1.0",
+  "levels": {
+    "beginner": [
+      {
+        "id": "b-001",
+        "word": "apple",
+        "ipa": "/ˈæp.əl/",
+        "meaning": "Manzana",
+        "example": "She eats a red apple every morning."
+      },
+      {
+        "id": "b-002",
+        "word": "library",
+        "ipa": "/ˈlaɪ.brer.i/",
+        "meaning": "Biblioteca",
+        "example": "We study English at the library after class."
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "i-001",
+        "word": "environment",
+        "ipa": "/ɪnˈvaɪ.rən.mənt/",
+        "meaning": "Medio ambiente / entorno",
+        "example": "We must protect our natural environment."
+      }
+    ]
+  }
+}
