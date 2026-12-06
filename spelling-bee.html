@@ -1033,7 +1033,7 @@
         }
       };
 
-      /**
+/**
        * ============================================================================
        * 3. STORAGE KEYS & APPLICATION STATE
        * ============================================================================
@@ -1043,6 +1043,8 @@
         STATS: 'sb8_student_stats_v2',
         PREFS: 'sb8_user_prefs_v2'
       };
+
+      const ACTIVITY_COUNTER_KEY = 'englishAprendo_activityCount';
 
       let lexiconCache = loadJsonStorage(STORAGE_KEYS.CACHE, {});
       let studentStats = loadJsonStorage(STORAGE_KEYS.STATS, {
@@ -1110,7 +1112,6 @@
           // Ignore storage errors
         }
       }
-
       /**
        * ============================================================================
        * 4. FISHER-YATES SHUFFLE & DECK MANAGEMENT
@@ -2059,7 +2060,8 @@
           state.wordStatus = 'correct';
           studentStats.firstTryCorrect += 1;
           studentStats.streak += 1;
-
+          const currentTotal = Number(localStorage.getItem(ACTIVITY_COUNTER_KEY) || 0);
+          localStorage.setItem(ACTIVITY_COUNTER_KEY, String(currentTotal + 1));
           if (!studentStats.masteredWords.includes(item.word)) {
             studentStats.masteredWords.push(item.word);
           }
